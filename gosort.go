@@ -3,6 +3,8 @@
 
 package main
 
+import "sync"
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Adil"
@@ -83,7 +85,15 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	var bekleme sync.WaitGroup
+	for _, parca := range chunks {
+		bekleme.Add(1)
+		go func(sayilar []int) {
+			defer bekleme.Done()
+			sortFn(sayilar)
+		}(parca)
+	}
+	bekleme.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
