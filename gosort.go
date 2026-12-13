@@ -1,5 +1,6 @@
 // Adil Yuksel241ADB145
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Resources used: ChatGPT https://chatgpt.com/share/6b1efccd-bc44-83ed-80df-2cefdffef7b9
+// A Tour of Go https://go.dev/tour/?utm_source=chatgpt.com
 
 package main
 
