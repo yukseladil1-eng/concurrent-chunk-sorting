@@ -1,6 +1,6 @@
 // Adil Yuksel241ADB145
 // Resources used: ChatGPT https://chatgpt.com/share/6b1efccd-bc44-83ed-80df-2cefdffef7b9
-// A Tour of Go https://go.dev/tour/?utm_source=chatgpt.com
+// A Tour of Go https://go.dev/
 
 package main
 
