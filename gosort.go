@@ -44,14 +44,40 @@ func SplitChunks(nums []int, k int) [][]int {
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	sonuc := make([]int, 0, len(a)+len(b))
+	birinci, ikinci := 0, 0
+	for birinci < len(a) && ikinci < len(b) {
+		if a[birinci] <= b[ikinci] {
+			sonuc = append(sonuc, a[birinci])
+			birinci++
+		} else {
+			sonuc = append(sonuc, b[ikinci])
+			ikinci++
+		}
+	}
+	sonuc = append(sonuc, a[birinci:]...)
+	sonuc = append(sonuc, b[ikinci:]...)
+	return sonuc
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	if len(chunks) == 0 {
+		return nil
+	}
+	parcalar := chunks
+	for len(parcalar) > 1 {
+		yeni := make([][]int, 0, (len(parcalar)+1)/2)
+		for sira := 0; sira < len(parcalar); sira += 2 {
+			if sira+1 < len(parcalar) {
+				yeni = append(yeni, MergeTwo(parcalar[sira], parcalar[sira+1]))
+			} else {
+				yeni = append(yeni, parcalar[sira])
+			}
+		}
+		parcalar = yeni
+	}
+	return MergeTwo(parcalar[0], nil)
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
