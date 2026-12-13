@@ -16,15 +16,30 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	parca := 4
+	for parca*parca < n {
+		parca++
+	}
+	return parca
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	sonuc := make([][]int, k)
+	uzunluk := len(nums) / k
+	kalan := len(nums) % k
+	baslangic := 0
+	for sira := 0; sira < k; sira++ {
+		boyut := uzunluk
+		if sira < kalan {
+			boyut++
+		}
+		bitis := baslangic + boyut
+		sonuc[sira] = nums[baslangic:bitis]
+		baslangic = bitis
+	}
+	return sonuc
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
